@@ -1,0 +1,26 @@
+meta {
+  name: login
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://localhost:3000/upload/pdf
+  body: multipartForm
+  auth: inherit
+}
+
+body:json {
+  {
+    "email":"riteshjha526@gmail.com",
+    "password":"admin1234"
+  }
+}
+
+body:multipart-form {
+  pdf: @file(/home/ritesh/Downloads/resume copy/pdf/ritesh_resume_fullstack.pdf)
+}
+
+settings {
+  encodeUrl: true
+}
